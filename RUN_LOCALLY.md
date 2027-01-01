@@ -114,7 +114,12 @@ DECISION_TIMEOUT_SECONDS=60 .venv/bin/streamlit run ui/app.py
 
 ### Gemini Decision 2
 
-The text you check is sent to Google, so use made-up text only.
+Google runs this one, so it needs an account and a key rather than a server. It has a free tier that
+is more than enough for the demo. [GEMINI_SETUP.md](GEMINI_SETUP.md) covers the account, the free
+tier limits and the troubleshooting; the short version is:
+
+The text you check is sent to Google, and on the free tier Google uses it to improve its products,
+so use made-up text only.
 
 1. Set your API key in the terminal. This way it is not shown or saved in your command history:
 

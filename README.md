@@ -45,7 +45,7 @@ all three types; the keyword check and Gemini answer only yes/no ones here.
 | Name | What it is | What it needs |
 | --- | --- | --- |
 | `strands` (default) | Strands Decider, running on your machine | [Setup guide](STRANDS_DECIDER_SETUP.md) |
-| `gemini` | Gemini Decision 2, a Google service | `GEMINI_API_KEY`. The checked text is sent to Google. |
+| `gemini` | Gemini Decision 2, a Google service | [Setup guide](GEMINI_SETUP.md). Free tier; the checked text is sent to Google. |
 | `keyword` | A simple pattern check, for comparison | Nothing |
 
 ## Quick start
