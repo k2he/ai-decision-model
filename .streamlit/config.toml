@@ -1,0 +1,12 @@
+[server]
+# Only this computer can open the page.
+address = "127.0.0.1"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Hides the "Deploy" button and the rest of the dev toolbar. This page only ever runs locally.
+toolbarMode = "minimal"

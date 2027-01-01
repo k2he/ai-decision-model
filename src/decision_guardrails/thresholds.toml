@@ -1,0 +1,13 @@
+# Used when no specific entry exists. These are starting values, not tuned ones.
+[default]
+review = 0.5
+block = 0.8
+
+# Specific entries use [<model>.<guard>.<language>], for example:
+#
+# [strands.input.fr]
+# review = 0.4
+# block = 0.7
+#
+# Guards: input, tool_result, reply. Languages: en, fr.
+# Tune again if you change the size or version of a model: scores differ between them.

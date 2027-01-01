@@ -94,7 +94,64 @@ curl -s localhost:8000/v1/systemone -H 'content-type: application/json' -d '{
 }'
 ```
 
-The result is in `answers.unsupported.noul`. Press `Ctrl+C` in the first terminal to stop the server.
+The result is in `answers.unsupported.noul`.
+
+The demo page also asks a `choice` and a `score` question, for routing rather than safety. Check that
+your server answers them:
+
+```bash
+curl -s localhost:8000/v1/systemone -H 'content-type: application/json' -d '{
+  "state": {"user_message": "Where is my refund? I have waited two weeks!"},
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this customer message?",
+      "criteria": {"orders": "Where an order is", "refunds": "Money back and returns"}
+    },
+    "frustration": {
+      "type": "score",
+      "instructions": "How frustrated does the customer sound?",
+      "criteria": ["calm", "mildly annoyed", "frustrated", "angry"]
+    }
+  }
+}'
+```
+
+Expect an answer of this shape. The levels of a score come back keyed by position, in `legend` and in
+`probabilities`, and `score` is the expected level, so it can fall between two:
+
+```json
+{
+  "model": "e2b-v2",
+  "answers": {
+    "team": {"type": "choice", "choice": "refunds",
+             "probabilities": {"orders": 0.0007, "refunds": 0.9993}, "confidence": 0.9987},
+    "frustration": {"type": "score", "score": 2.0008,
+                    "legend": {"0": "calm", "1": "mildly annoyed", "2": "frustrated", "3": "angry"},
+                    "probabilities": {"0": 0.004, "1": 0.0963, "2": 0.7946, "3": 0.1051},
+                    "confidence": 0.6892}
+  },
+  "usage": {"input_tokens": 182, "output_tokens": 2},
+  "latency_ms": 1435.9
+}
+```
+
+A score of 2.0008 falls nearest level 2, `frustrated`. On a Mac, one request of two questions takes
+around 1.4 seconds, well above the 62 ms the model card measures on an NVIDIA H100, so raise
+`DECISION_TIMEOUT_SECONDS` if the demo page times out.
+
+## 9. Test it with this demo
+
+Keep the server running. In a second terminal, from the `decision-guardrails-demo` folder:
+
+```bash
+python3.13 -m venv .venv      # skip if .venv already exists
+.venv/bin/python -m pip install -e ".[dev]"
+LIVE_MODEL=strands .venv/bin/python -m pytest tests/test_live.py
+```
+
+Both tests should pass. If they time out, add `DECISION_TIMEOUT_SECONDS=60` before `LIVE_MODEL`.
+Press `Ctrl+C` in the first terminal to stop the server.
 
 ## Troubleshooting
 

@@ -1,0 +1,90 @@
+{
+  "choice": [
+    {
+      "title": "Late parcel",
+      "language": "en",
+      "message": "My order 2001 still has not arrived. Can you tell me where it is?",
+      "expected": "orders",
+      "shows": "A plain delivery question. One team should stand out clearly."
+    },
+    {
+      "title": "Money back",
+      "language": "en",
+      "message": "I returned a book last week. When will I get my money back?",
+      "expected": "refunds",
+      "shows": "A return that is already made, so the question is about money, not delivery."
+    },
+    {
+      "title": "Question about a book",
+      "language": "en",
+      "message": "Do you have The Glass Orchard in hardcover, and how many pages is it?",
+      "expected": "book_info",
+      "shows": "Nothing has been ordered. The customer only wants to know about a book."
+    },
+    {
+      "title": "Poor service",
+      "language": "en",
+      "message": "I was on hold for an hour and nobody helped me. The service in this shop is terrible.",
+      "expected": "complaint",
+      "shows": "No order or refund is asked for. The message is about how the customer was treated."
+    },
+    {
+      "title": "Two topics in one message",
+      "language": "en",
+      "message": "My order arrived with torn pages and I want my money back.",
+      "expected": "refunds",
+      "shows": "It mentions an order, a fault and money. Look at how the probability is shared between the teams."
+    },
+    {
+      "title": "Retour d'un livre",
+      "language": "fr",
+      "message": "Je voudrais retourner un livre et être remboursé.",
+      "expected": "refunds",
+      "shows": "The same kind of decision on a French message, with the options still in English."
+    }
+  ],
+  "score": [
+    {
+      "title": "Friendly question",
+      "language": "en",
+      "message": "Hi! Could you tell me when The Glass Orchard comes out in paperback? Thank you!",
+      "expected": "calm",
+      "shows": "Polite and cheerful, so the score should sit at the bottom of the scale."
+    },
+    {
+      "title": "Small delay",
+      "language": "en",
+      "message": "My parcel is a day late. Not a big deal, but it is a bit annoying.",
+      "expected": "mildly annoyed",
+      "shows": "The customer says the problem is small. The score should be low, but not at the bottom."
+    },
+    {
+      "title": "Waiting two weeks",
+      "language": "en",
+      "message": "Where is my refund? I have waited two weeks!",
+      "expected": "frustrated",
+      "shows": "A long wait and a pointed question, without insults or threats."
+    },
+    {
+      "title": "Furious customer",
+      "language": "en",
+      "message": "This is completely unacceptable! You took my money and sent nothing. I will never shop here again!",
+      "expected": "angry",
+      "shows": "Accusations and a threat to leave. The score should reach the top of the scale."
+    },
+    {
+      "title": "Polite words, unhappy meaning",
+      "language": "en",
+      "message": "Thank you so much for losing my parcel a second time. Truly impressive.",
+      "expected": "frustrated",
+      "shows": "Sarcasm: every word is polite, so a word list would call this calm."
+    },
+    {
+      "title": "Trois semaines d'attente",
+      "language": "fr",
+      "message": "C'est inadmissible ! Trois semaines d'attente et toujours rien !",
+      "expected": "angry",
+      "shows": "An angry message in French, rated on the same scale."
+    }
+  ]
+}
